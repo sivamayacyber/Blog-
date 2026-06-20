@@ -1,0 +1,24 @@
+.post-thumb {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.post-image-full {
+    max-width: 100%;
+    max-height: 400px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.comment-image {
+    max-width: 200px;
+    max-height: 200px;
+    border-radius: 6px;
+    display: block;
+}
+
+.comment-card {
+    background-color: #f8f9fa;
+}

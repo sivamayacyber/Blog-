@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit Post' if post else 'New Post' }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h3 class="mb-3">{{ 'Edit Post' if post else 'New Post' }}</h3>
+        <form method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label class="form-label">Title</label>
+                <input type="text" name="title" class="form-control" required
+                       value="{{ post.title if post else '' }}">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Content</label>
+                <textarea name="content" class="form-control" rows="8" required>{{ post.content if post else '' }}</textarea>
+            </div>
+
+            {% if post and post.images %}
+            <div class="mb-3">
+                <label class="form-label">Existing Images (check to remove)</label>
+                <div class="d-flex flex-wrap gap-3">
+                    {% for img in post.images %}
+                    <div class="form-check">
+                        <img src="{{ url_for('static', filename='uploads/' + img.filename) }}" class="post-thumb d-block mb-1">
+                        <input type="checkbox" class="form-check-input" name="remove_images" value="{{ img.id }}" id="rm{{ img.id }}">
+                        <label class="form-check-label" for="rm{{ img.id }}">Remove</label>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="mb-3">
+                <label class="form-label">{{ 'Add More Images' if post else 'Images' }}</label>
+                <input type="file" name="images" class="form-control" accept="image/*" multiple>
+            </div>
+
+            <button type="submit" class="btn btn-primary">{{ 'Update Post' if post else 'Publish Post' }}</button>
+            <a href="{{ url_for('blog') }}" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
